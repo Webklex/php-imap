@@ -61,4 +61,18 @@ class ImapProtocolTest extends TestCase {
             'peer_fingerprint' => ['md5' => 40],
         ], $protocol->getSslOptions());
     }
+
+    /**
+     * STARTTLS crypto method test
+     *
+     * @return void
+     */
+    public function testCryptoMethodAllowsTls12AndTls13(): void {
+        $protocol = new ImapProtocol($this->config, false);
+
+        self::assertSame(
+            STREAM_CRYPTO_METHOD_TLSv1_2_CLIENT | STREAM_CRYPTO_METHOD_TLSv1_3_CLIENT,
+            $protocol->getCryptoMethod()
+        );
+    }
 }

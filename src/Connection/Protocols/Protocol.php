@@ -93,18 +93,7 @@ abstract class Protocol implements ProtocolInterface {
      * @return int
      */
     public function getCryptoMethod(): int {
-        // Allow the best TLS version(s) we can
-        $cryptoMethod = STREAM_CRYPTO_METHOD_TLS_CLIENT;
-
-        // PHP 5.6.7 dropped inclusion of TLS 1.1 and 1.2 in STREAM_CRYPTO_METHOD_TLS_CLIENT
-        // so add them back in manually if we can
-        if (defined('STREAM_CRYPTO_METHOD_TLSv1_2_CLIENT')) {
-            $cryptoMethod = STREAM_CRYPTO_METHOD_TLSv1_2_CLIENT;
-        }elseif (defined('STREAM_CRYPTO_METHOD_TLSv1_1_CLIENT')) {
-            $cryptoMethod = STREAM_CRYPTO_METHOD_TLSv1_1_CLIENT;
-        }
-
-        return $cryptoMethod;
+        return STREAM_CRYPTO_METHOD_TLSv1_2_CLIENT | STREAM_CRYPTO_METHOD_TLSv1_3_CLIENT;
     }
 
     /**
