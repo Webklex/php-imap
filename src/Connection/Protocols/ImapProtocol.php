@@ -1410,7 +1410,7 @@ class ImapProtocol extends Protocol {
             }
         }
 
-        return $response;
+        return $response->setResult([]);
     }
 
     /**
